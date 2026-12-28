@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ikun13655 · 个人主页</title>
-<meta name="description" content="ikun13655 的个人主页：开源项目、其他作品和一些常去的角落。">
+<title>AAA国服第一暮蝶 ╲ · 个人主页</title>
+<meta name="description" content="AAA国服第一暮蝶 ╲ 的个人主页：抖音主页、获赞与粉丝，还有开源项目。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3Ei%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Sans+SC:wght@300;400;500;700;900&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
 <style>
@@ -92,10 +92,14 @@ button{font-family:inherit}
 .hero-meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
 .meta-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--border);font-size:.83rem;color:#c3cae4;text-decoration:none;transition:.2s}
 .meta-chip svg{width:14px;height:14px;opacity:.75;flex:none}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;max-width:620px;margin:36px auto 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;max-width:760px;margin:36px auto 0}
 .stat{padding:18px 8px 16px;border-radius:18px;border:1px solid var(--border);background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));backdrop-filter:blur(8px)}
 .stat-num{font-size:clamp(1.55rem,4vw,2.05rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#ffffff,#c7d2fe);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat-label{margin-top:6px;font-size:.76rem;color:var(--muted);letter-spacing:.08em}
+.hero-name.long{font-size:clamp(1.9rem,4.8vw,3.2rem)}
+.stats-note{margin:14px auto 0;font-size:.76rem;color:var(--dim);text-align:center}
+.stats-note a{color:#a5b4fc;text-decoration:none}
+.stats-note a:hover{text-decoration:underline}
 .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:38px}
 
 /* ===== 内容区块（开源项目 / 其他作品 / 找到我） ===== */
@@ -204,7 +208,7 @@ button{font-family:inherit}
 
 <header class="nav">
   <div class="nav-inner">
-    <a class="brand" href="#top" id="brand"><span class="brand-dot"></span><span id="brandName">ikun13655</span></a>
+    <a class="brand" href="#top" id="brand"><span class="brand-dot"></span><span id="brandName">AAA国服第一暮蝶 ╲</span></a>
     <nav class="nav-links" id="navLinks" aria-label="页面导航"></nav>
     <a class="nav-cta" id="navCta" target="_blank" rel="noopener" hidden></a>
   </div>
@@ -225,6 +229,7 @@ button{font-family:inherit}
       <p class="hero-bio reveal" id="heroBio" hidden></p>
       <div class="hero-meta reveal" id="heroMeta"></div>
       <div class="stats reveal" id="heroStats"></div>
+      <p class="stats-note reveal" id="statsNote" hidden></p>
       <div class="hero-actions reveal" id="heroActions"></div>
     </div>
   </section>
@@ -293,7 +298,7 @@ button{font-family:inherit}
 </main>
 
 <footer class="footer">
-  <p>© <span id="year"></span> <span id="footName">ikun13655</span> · 一点一点，慢慢搭</p>
+  <p>© <span id="year"></span> <span id="footName">AAA国服第一暮蝶 ╲</span> · 一点一点，慢慢搭</p>
   <a class="foot-top" href="#top">回到顶部 ↑</a>
 </footer>
 
@@ -309,38 +314,26 @@ button{font-family:inherit}
      ★★★ 想改主页内容，改下面这个 SITE 就行，其余代码不用动 ★★★
      ============================================================ */
   var SITE = {
-    brand: 'ikun13655',             // 导航栏和页脚显示的名字
-    name: 'ikun13655',              // 首页大标题
-    handle: '@ikun13655',           // 大标题下面那行小字（留空则不显示）
+    brand: 'AAA国服第一暮蝶 ╲',      // 导航栏和页脚显示的名字（来自抖音昵称）
+    name: 'AAA国服第一暮蝶 ╲',       // 首页大标题
+    handle: '@lhr2661519615',        // 大标题下面那行小字（抖音号）
     bio: '写点代码，也做点别的。这里收着我的作品和足迹，慢慢搭，慢慢更新 ✨',
-    avatar: '',                     // 自定义头像图片地址，留空就用 GitHub 头像
+    avatar: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EJ0pbFS5LoZbT1xTfwecS8SonLf',   // 抖音头像
     tags: ['独立开发'],   // 首页的小标签
     links: [                        // 社交 / 外部链接；href 留空的那条不会显示
+      { label: '抖音', href: 'https://www.douyin.com/user/MS4wLjABAAAAsGZcN4E7adMh0g4vrjRz2EsfWyVDUJkm1UjcWd8xEk0', icon: 'play' },
       { label: 'GitHub', href: 'https://github.com/ikun13655', icon: 'github' },
-      { label: '邮箱', href: '', icon: 'mail' },
-      { label: 'B站', href: '', icon: 'play' }
+      { label: '邮箱', href: '', icon: 'mail' }
     ],
+    // 抖音数据快照（静态页面没法实时拉取；数值变了改这里，或找我帮你刷新）
+    douyin: {
+      likes: 8355,                   // 获赞
+      followers: 413,                // 粉丝
+      syncedAt: '2026-12-28',        // 数据同步日期
+      profile: 'https://www.douyin.com/user/MS4wLjABAAAAsGZcN4E7adMh0g4vrjRz2EsfWyVDUJkm1UjcWd8xEk0'
+    },
     github: 'ikun13655',            // 开源项目区自动同步的 GitHub 用户名；不想要这区就填 ''
-    // 除开源项目外的其他内容区块，想加几个加几个，每个区块会自动出现在导航里
-    sections: [
-      {
-        id: 'works',
-        kicker: 'Works',
-        title: '其他',
-        hl: '作品',
-        sub: '不一定写在 GitHub 上的东西，也放在这里',
-        items: [
-          {
-            title: 'ikun13655 的个人主页',
-            desc: '就是你现在看到的这个站：深色极光 × 玻璃拟态，纯静态单文件，改改配置就能换内容。',
-            tags: ['Site', 'HTML'],
-            href: 'https://ikun13655.github.io/',
-            meta: '在线',
-            note: '本站'
-          }
-        ]
-      }
-    ]
+    sections: []                    // 其他内容区块（暂时没有；想加就按格式往里填）
   };
   /* ==================== 以下不用改 ==================== */
 
@@ -430,6 +423,7 @@ button{font-family:inherit}
     heroBio: $('#heroBio'),
     heroMeta: $('#heroMeta'),
     heroStats: $('#heroStats'),
+    statsNote: $('#statsNote'),
     heroActions: $('#heroActions'),
     repos: $('#repos'),
     repoCount: $('#repoCount'),
@@ -735,6 +729,10 @@ button{font-family:inherit}
 
   function statsData(){
     var out = [];
+    if (SITE.douyin) {
+      out.push({ n: SITE.douyin.likes, label: '抖音获赞' });
+      out.push({ n: SITE.douyin.followers, label: '抖音粉丝' });
+    }
     if (SITE.github) {
       var total = state.user ? forkFilteredRepos().length : 0;
       var stars = state.repos.reduce(function(sum, r){ return sum + (Number(r.stargazers_count) || 0); }, 0);
@@ -773,7 +771,9 @@ button{font-family:inherit}
     var brand = SITE.brand || SITE.name || 'me';
     el.brandName.textContent = brand;
     el.footName.textContent = brand;
-    el.heroName.textContent = SITE.name || brand;
+    var heroName = SITE.name || brand;
+    el.heroName.textContent = heroName;
+    el.heroName.classList.toggle('long', String(heroName).length > 8);
     if (SITE.handle) {
       el.heroHandle.textContent = SITE.handle;
       el.heroHandle.hidden = false;
@@ -791,6 +791,15 @@ button{font-family:inherit}
     }).join('');
     renderAvatar();
     renderStats();
+    if (SITE.douyin && SITE.douyin.syncedAt) {
+      var dlink = SITE.douyin.profile
+        ? ' · <a href="' + esc(SITE.douyin.profile) + '" target="_blank" rel="noopener noreferrer">去抖音看最新 →</a>'
+        : '';
+      el.statsNote.innerHTML = '抖音数据同步于 ' + esc(SITE.douyin.syncedAt) + dlink;
+      el.statsNote.hidden = false;
+    } else {
+      el.statsNote.hidden = true;
+    }
     renderHeroActions();
   }
 
