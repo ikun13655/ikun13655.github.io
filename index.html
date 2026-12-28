@@ -120,13 +120,6 @@ button{font-family:inherit}
 .chip .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
 .chip-count{font-family:var(--font-mono);font-size:.68rem;opacity:.65}
 .toolbar-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.switch{position:relative;display:inline-flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted);cursor:pointer;user-select:none}
-.switch input{position:absolute;opacity:0;width:1px;height:1px}
-.switch-track{width:34px;height:20px;border-radius:999px;background:rgba(255,255,255,.13);position:relative;transition:.2s;flex:none}
-.switch-track::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
-.switch input:checked + .switch-track{background:linear-gradient(120deg,#8b5cf6,#06b6d4)}
-.switch input:checked + .switch-track::after{transform:translateX(14px)}
-.switch input:focus-visible + .switch-track{box-shadow:0 0 0 3px rgba(139,92,246,.4)}
 .sort-select{appearance:none;-webkit-appearance:none;padding:8px 30px 8px 14px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.04) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238e97b8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--text);font-size:.82rem;cursor:pointer;outline:none}
 .sort-select:focus{border-color:#8b5cf6}
 .repo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
@@ -257,11 +250,6 @@ button{font-family:inherit}
         <div class="toolbar-row">
           <div class="chips" id="langChips" role="group" aria-label="按语言筛选"></div>
           <div class="toolbar-right">
-            <label class="switch">
-              <input id="forkToggle" type="checkbox" checked>
-              <span class="switch-track" aria-hidden="true"></span>
-              隐藏 Fork
-            </label>
             <select id="sortSelect" class="sort-select" aria-label="排序方式">
               <option value="updated">最近更新</option>
               <option value="stars">Star 最多</option>
@@ -326,7 +314,7 @@ button{font-family:inherit}
     handle: '@mudie',               // 大标题下面那行小字（留空则不显示）
     bio: '写点代码，也做点别的。这里收着我的作品和足迹，慢慢搭，慢慢更新 ✨',
     avatar: '',                     // 自定义头像图片地址，留空就用 GitHub 头像
-    tags: ['Android 折腾党', '独立开发', '游戏剪辑'],   // 首页的小标签
+    tags: ['独立开发'],   // 首页的小标签
     links: [                        // 社交 / 外部链接；href 留空的那条不会显示
       { label: 'GitHub', href: 'https://github.com/ikun13655', icon: 'github' },
       { label: '邮箱', href: '', icon: 'mail' },
@@ -451,7 +439,6 @@ button{font-family:inherit}
     searchInput: $('#searchInput'),
     langChips: $('#langChips'),
     sortSelect: $('#sortSelect'),
-    forkToggle: $('#forkToggle'),
     repoGrid: $('#repoGrid'),
     emptyState: $('#emptyState'),
     emptyTitle: $('#emptyTitle'),
@@ -471,7 +458,6 @@ button{font-family:inherit}
     query: '',
     lang: '全部',
     sort: 'updated',
-    hideFork: true,      /* 默认开启「隐藏 Fork」 */
     snapshot: false
   };
 
@@ -750,7 +736,7 @@ button{font-family:inherit}
   function statsData(){
     var out = [];
     if (SITE.github) {
-      var total = state.user ? (Number(state.user.public_repos) || state.repos.length) : 0;
+      var total = state.user ? forkFilteredRepos().length : 0;
       var stars = state.repos.reduce(function(sum, r){ return sum + (Number(r.stargazers_count) || 0); }, 0);
       out.push({ n: total, label: '开源项目' });
       out.push({ n: stars, label: '收获 Star' });
@@ -836,10 +822,8 @@ button{font-family:inherit}
     state.query = '';
     state.lang = '全部';
     state.sort = 'updated';
-    state.hideFork = true;
     el.searchInput.value = '';
     el.sortSelect.value = 'updated';
-    el.forkToggle.checked = true;
     renderAvatar();
     renderStats();
     renderRepoSection();
@@ -858,17 +842,14 @@ button{font-family:inherit}
     el.repoLoading.hidden = true;
     el.repoToolbar.hidden = false;
     el.snapshotNote.hidden = !state.snapshot;
-    var total = state.user ? (Number(state.user.public_repos) || state.repos.length) : state.repos.length;
-    var shown = state.repos.length;
-    el.repoCount.textContent = total > shown
-      ? '已展示前 ' + shown + ' 个 / 共 ' + fmt(total) + ' 个开源项目'
-      : '共 ' + fmt(total) + ' 个开源项目';
+    el.repoCount.textContent = '共 ' + fmt(forkFilteredRepos().length) + ' 个开源项目';
     renderLangChips();
     renderRepoGrid();
   }
 
+  /* Fork 来的项目不展示 */
   function forkFilteredRepos(){
-    return state.repos.filter(function(r){ return !(state.hideFork && r.fork); });
+    return state.repos.filter(function(r){ return !r.fork; });
   }
 
   function renderLangChips(){
@@ -970,11 +951,7 @@ button{font-family:inherit}
     var list = visibleRepos();
     if (!list.length) {
       el.repoGrid.innerHTML = '';
-      if (!forkFilteredRepos().length) {
-        showEmpty('这会儿全是 Fork 来的项目', '把上面的「隐藏 Fork」关掉，就能看到它们啦～', false);
-      } else {
-        showEmpty('没有找到匹配的项目', '换个关键词，或者点下面的按钮清除筛选试试～', true);
-      }
+      showEmpty('没有找到匹配的项目', '换个关键词，或者点下面的按钮清除筛选试试～', true);
       return;
     }
     el.emptyState.hidden = true;
@@ -984,9 +961,7 @@ button{font-family:inherit}
   function resetFilters(){
     state.query = '';
     state.lang = '全部';
-    state.hideFork = true;
     el.searchInput.value = '';
-    el.forkToggle.checked = true;
     renderLangChips();
     renderRepoGrid();
   }
@@ -999,12 +974,6 @@ button{font-family:inherit}
 
     el.sortSelect.addEventListener('change', function(){
       state.sort = el.sortSelect.value;
-      renderRepoGrid();
-    });
-
-    el.forkToggle.addEventListener('change', function(){
-      state.hideFork = el.forkToggle.checked;
-      renderLangChips();
       renderRepoGrid();
     });
 
